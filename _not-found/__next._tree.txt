@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/0jhm7kfzy_ana.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"hEVpz96KRNkr10zEJfogB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
