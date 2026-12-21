@@ -1,7 +1,7 @@
 /**
  * ─────────────────────────────────────────────────────────────────
- *  EGI TABAH — Cloudflare Pages Advanced Mode Worker
- *  The Wedding of Egi Fernady Ginting & Tabah Br Simamora
+ *  JEJE & NINIS — Cloudflare Pages Advanced Mode Worker
+ *  The Wedding of Jeje & Ninis
  * ─────────────────────────────────────────────────────────────────
  *  Menangani semua request /api/* dan memakai database Turso (libSQL)
  *  lewat HTTP API v2 (/v2/pipeline) — TANPA npm dependency, jadi
@@ -38,19 +38,22 @@ function tursoBase(env) {
 
 /**
  * Konversi nilai JS → Value Hrana v2.
- * API HTTP Turso (/v2/pipeline) MENGWAJIBKAN argumen bertipe
- * {"type":"text|integer|float|null","value":...} — nilai mentah
- * (cth: "cmxxiiw91m8ivchvu") ditolak dengan error
- * "expected internally tagged enum Value".
+ * ATURAN TURSO HTTP API (/v2/pipeline):
+ *   1. Argumen WAJIB bertipe {"type":"text|integer|float|null","value":...}
+ *      — nilai mentah ditolak: "expected internally tagged enum Value".
+ *   2. Field "value" WAJIB berupa STRING untuk SEMUA tipe (termasuk
+ *      integer & float!) — kalau dikirim sebagai JSON number, ditolak:
+ *      "invalid type: integer 0, expected a borrowed string".
+ *      Jadi 0 → { type: "integer", value: "0" } (bukan value: 0).
  */
 function toValue(v) {
   if (v === null || v === undefined) return { type: "null" };
   if (typeof v === "number") {
     return Number.isInteger(v)
-      ? { type: "integer", value: v }
-      : { type: "float", value: v };
+      ? { type: "integer", value: String(v) }
+      : { type: "float", value: String(v) };
   }
-  if (typeof v === "boolean") return { type: "integer", value: v ? 1 : 0 };
+  if (typeof v === "boolean") return { type: "integer", value: v ? "1" : "0" };
   return { type: "text", value: String(v) };
 }
 
